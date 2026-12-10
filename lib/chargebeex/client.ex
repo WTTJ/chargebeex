@@ -94,9 +94,30 @@ defmodule Chargebeex.Client do
     end
   end
 
-  defp http_client() do
-    Application.get_env(:chargebeex, :http_client, Chargebeex.Client.Hackney)
+  defp http_client do
+    :chargebeex
+    |> Application.get_env(:http_client, Chargebeex.Client.Req)
+    |> ensure_available!(:hackney)
   end
+
+  @doc """
+  Raises an `ArgumentError` when `Chargebeex.Client.Hackney` is selected but
+  `hackney_module` can't be loaded; returns `client` otherwise.
+
+  Internal: public so tests can pass a missing module in place of `:hackney`.
+  """
+  def ensure_available!(Chargebeex.Client.Hackney = client, hackney_module) do
+    if Code.ensure_loaded?(hackney_module) do
+      client
+    else
+      raise ArgumentError,
+            "Chargebeex.Client.Hackney is configured as :http_client but hackney is not " <>
+              "available. Add {:hackney, \"~> 4.0\"} to your dependencies, or " <>
+              "remove the :http_client setting to use the default Chargebeex.Client.Req."
+    end
+  end
+
+  def ensure_available!(client, _hackney_module), do: client
 
   defp default_headers(site, opts, verb \\ :get) do
     []
