@@ -19,6 +19,8 @@ defmodule Chargebeex.MixProject do
       version: "0.10.4",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
+      # hackney is optional: consumers without it must still compile without warnings.
+      elixirc_options: [no_warn_undefined: [{:hackney, :request, 5}]],
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       docs: docs()
@@ -46,7 +48,8 @@ defmodule Chargebeex.MixProject do
   defp deps do
     [
       {:jason, "~> 1.0"},
-      {:hackney, "~> 1.18 or ~> 4.0"},
+      {:hackney, "~> 1.18 or ~> 4.0", optional: true},
+      {:req, "~> 0.7"},
       {:plug, "~> 1.11"},
       {:ex_doc, "~> 0.40", only: :dev, runtime: false},
       {:hammox, "~> 1.0", only: :test},
@@ -70,6 +73,7 @@ defmodule Chargebeex.MixProject do
       groups_for_modules: [
         Client: [
           Chargebeex.ClientBehaviour,
+          Chargebeex.Client.Req,
           Chargebeex.Client.Hackney
         ],
         Resources: [
