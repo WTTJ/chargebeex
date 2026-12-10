@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.11.0](https://github.com/WTTJ/chargebeex/compare/0.10.4...0.11.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **client:** the default HTTP client is now Req instead of hackney, and hackney is an optional dependency. Applications that set `config :chargebeex, http_client: Chargebeex.Client.Hackney` must add {:hackney, "~> 4.0"} to their own dependencies. With Req, response header names are lowercased, timeouts are Req's defaults, and transport failures are Req exceptions instead of hackney's bare reasons.
+
+### Features
+
+* **client:** make the HTTP client pluggable and default to Req [PLA-4635] ([0d994b2](https://github.com/WTTJ/chargebeex/commit/0d994b2f918c8754dc27a97bb9d9785d45fb7433))
+
+
+### Chores
+
+* **deps:** lock file maintenance [mix] (mix.exs) ([5eca2ef](https://github.com/WTTJ/chargebeex/commit/5eca2efa0642f9e9fc642e7b15f334c94c7face5))
+* **deps:** update commitizen/commitizen docker tag to v4.20.1 ([851b664](https://github.com/WTTJ/chargebeex/commit/851b664e84bb702c53894827f1ead751059aaeca))
+
 ## [0.10.4](https://github.com/WTTJ/chargebeex/compare/0.10.3...0.10.4) (2026-11-30)
 
 
