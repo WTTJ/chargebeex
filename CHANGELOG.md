@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.11.1](https://github.com/WTTJ/chargebeex/compare/0.11.0...0.11.1) (2026-12-18)
+
+
+### Chores
+
+* **deps:** lock file maintenance [mix] (mix.exs) ([96a3800](https://github.com/WTTJ/chargebeex/commit/96a3800c876822f16d9dbda41d950b6aa6e1deb8))
+* **deps:** update [.github/workflows] erlang/otp (29.1.3 → 29.2) ([1b150e2](https://github.com/WTTJ/chargebeex/commit/1b150e2d199f99a2ac630b8e9fd1e94e8e0ebe95))
+* **deps:** update [asdf] erlang (29.1.3 → 29.2) ([b9043b6](https://github.com/WTTJ/chargebeex/commit/b9043b6c0f9467317d1784630db45aabddde5588))
+* **deps:** update [mix] plug (1.20.4 → 1.20.5) ([cfd6f9e](https://github.com/WTTJ/chargebeex/commit/cfd6f9e88ae6c36085352f7045b2931f82eed561))
+
 ## [0.11.0](https://github.com/WTTJ/chargebeex/compare/0.10.4...0.11.0) (2026-12-10)
 
 
