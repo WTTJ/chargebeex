@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/WTTJ/chargebeex/compare/0.11.1...0.11.2) (2026-12-21)
+
+
+### Chores
+
+* **deps:** lock file maintenance [mix] (mix.exs) ([fb42ab0](https://github.com/WTTJ/chargebeex/commit/fb42ab0aaf66b299f7f1c0e2aeecbdb3a1b7c06f))
+
 ## [0.11.1](https://github.com/WTTJ/chargebeex/compare/0.11.0...0.11.1) (2026-12-18)
 
 
